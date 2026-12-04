@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OS Quest – Systèmes d’exploitation</title>
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--ink:#1d1b3a;--mut:#6b6890;--acc:#6c4cff;--ok:#12a36b;--bad:#e0405a;--line:#e3dffa;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--card:#201d42;--ink:#f1efff;--mut:#a9a5d6;--acc:#9a84ff;--ok:#38d39f;--bad:#ff6b85;--line:#34306a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122b;--card:#201d42;--ink:#f1efff;--mut:#a9a5d6;--acc:#9a84ff;--ok:#38d39f;--bad:#ff6b85;--line:#34306a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.xp{flex:1;min-width:120px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ff7ac8);border-radius:9px;transition:width .4s}
+.tg{background:none;border:none;font-size:20px;cursor:pointer}
+h1{font-size:26px;margin:6px 0}
+.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--c,var(--acc));border-radius:18px;padding:14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s}
+.tile:hover{transform:translateY(-3px) rotate(-.5deg)}
+.tile b{display:block;font-size:18px}
+.tile .e{font-size:34px}
+.stars{letter-spacing:3px;color:#ffb400;min-height:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;background:var(--acc);color:#fff;border:none;border-radius:14px;padding:14px;font:700 17px inherit;font-family:inherit;cursor:pointer;margin-top:14px}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin:9px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));animation:pop .35s}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card));animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{font-size:20px;font-weight:700;margin:4px 0 8px}
+.exp{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border-left:5px solid var(--acc)}
+.recap li{margin:10px 0}
+.big{font-size:60px;text-align:center}
+.rain{position:fixed;top:-30px;font-size:26px;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.crumb{color:var(--mut);font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:4px}
+.nb{flex:none;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
+.nb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.inp{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.av{font-size:30px;background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:6px;cursor:pointer}
+.av.on{border-color:var(--acc);transform:scale(1.1)}
+.row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px}
+.row.me{background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.gr{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.ava{font-size:26px}
+.msgs{max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.msg{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:14px;background:var(--bg);word-break:break-word}
+.msg.me{background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.send{display:flex;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="logo">🎮 OS Quest</span>
+  <span class="pill" id="lv">Niv. 1</span>
+  <span class="pill" id="st">🔥 0</span>
+  <div class="xp"><div class="bar"><i id="xb" style="width:0"></i></div></div>
+  <button class="tg" id="th" title="Thème">🌗</button>
+</header>
+<nav id="nav" class="nav"></nav><main id="app"></main>
+</div>
+<script>
+var T=[
+{id:"proc",e:"⚙️",n:"Processus",c:"#6c4cff",r:["Un processus = un programme en cours, avec sa mémoire et son PID.","États : prêt → exécution → bloqué (attend une E/S) → terminé.","fork() copie le processus ; exec() remplace son programme ; wait() attend le fils."],
+q:[["Que renvoie fork() au processus fils ?",["Le PID du père","0","-1","Le PID du fils"],1,"Le fils reçoit 0 et le père reçoit le PID du fils. C’est ainsi qu’on les distingue."],
+["Après trois fork() successifs, combien de processus existent ?",["4","6","8","9"],2,"Chaque fork double le nombre de processus : 2³ = 8."],
+["Un processus attend la fin d’une lecture disque. Quel est son état ?",["Prêt","Bloqué","Exécution","Terminé"],1,"Il attend un événement : il est bloqué. Il n’a pas besoin du processeur."],
+["Que fait le noyau lors d’un changement de contexte ?",["Il efface le processus","Il sauvegarde les registres dans le PCB puis restaure ceux d’un autre","Il ferme les fichiers","Il augmente le quantum"],1,"Le PCB garde l’état du processus arrêté pour pouvoir le relancer plus tard."]]},
+{id:"ord",e:"⏱️",n:"Ordonnancement",c:"#ff7a3c",r:["Rotation = fin − arrivée. Attente = rotation − temps de service.","SJF/SRTF minimise l’attente moyenne (mais risque de famine).","Round Robin : quantum q, équitable. Trop petit = trop de changements de contexte."],
+q:[["Quel algorithme minimise le temps d’attente moyen ?",["FCFS","Round Robin","SJF / SRTF","Priorités"],2,"Servir les plus courts d’abord est optimal pour l’attente moyenne."],
+["Un processus arrive à t=2, demande 5 ms et finit à t=14. Quelle est son attente ?",["5","7","9","12"],1,"Rotation = 14 − 2 = 12 ; attente = 12 − 5 = 7."],
+["Quel est le défaut d’un quantum Round Robin trop petit ?",["Famine","Trop de changements de contexte","Interblocage","Fuite mémoire"],1,"Chaque changement de contexte est un coût pur : trop fréquent, il gaspille le processeur."],
+["Comment éviter la famine en ordonnancement par priorités ?",["Quantum infini","Vieillissement (aging)","Ajouter un cache","Désactiver les interruptions"],1,"Le vieillissement augmente peu à peu la priorité de ceux qui attendent longtemps."]]},
+{id:"mem",e:"🧩",n:"Mémoire & pagination",c:"#12a36b",r:["Adresse logique → MMU → adresse physique.","Pagination : page = a ÷ taille, offset = a mod taille. Pas de fragmentation externe.","TLB = cache des traductions : EAT = h·(t_TLB+t_mem) + (1−h)·(t_TLB+2·t_mem)."],
+q:[["Pages de 1 Kio, adresse logique 5300. Page et offset ?",["5 et 180","5 et 5300","4 et 180","6 et 180"],0,"5300 ÷ 1024 = 5 (5×1024 = 5120), offset = 5300 − 5120 = 180."],
+["Adresses de 32 bits, pages de 4 Kio : combien de bits pour le numéro de page ?",["10","12","20","32"],2,"Offset = 12 bits (4 Kio = 2¹²), donc 32 − 12 = 20 bits."],
+["Quelle technique n’a pas de fragmentation externe ?",["Allocation contiguë","Segmentation","Pagination","Best fit"],2,"Les pages et les cadres ont la même taille : pas de trous inutilisables."],
+["t_mem=100 ns, t_TLB=10 ns, h=90 %. Quel est l’EAT ?",["110 ns","120 ns","130 ns","200 ns"],1,"0,9×110 + 0,1×210 = 99 + 21 = 120 ns."]]},
+{id:"virt",e:"💾",n:"Mémoire virtuelle",c:"#00a3d9",r:["Défaut de page : la page n’est pas en RAM, le noyau la charge depuis le disque.","Remplacement : FIFO, LRU, OPT (OPT = référence idéale).","Thrashing : trop de défauts, le processeur attend le disque."],
+q:[["Qu’est-ce qu’un défaut de page ?",["Une erreur de syntaxe","Un accès à une page absente de la RAM","Une page corrompue","Un TLB hit"],1,"Le noyau doit charger la page, puis relancer l’instruction."],
+["Que fait l’algorithme OPT ?",["Évince la plus ancienne","Évince la moins récemment utilisée","Évince la page utilisée le plus tard dans le futur","Évince au hasard"],2,"Optimal mais irréalisable (il faut connaître le futur) : on s’en sert comme référence."],
+["Qu’est-ce que le thrashing ?",["Trop de défauts de page : le CPU passe son temps à attendre le disque","Une surchauffe","Un interblocage","Un TLB plein"],0,"Trop de processus pour la RAM : chacun manque de cadres."],
+["L’anomalie de Belady concerne quel algorithme ?",["LRU","OPT","FIFO","Horloge seulement"],2,"Avec FIFO, ajouter des cadres peut augmenter les défauts (9 puis 10 sur l’exemple classique)."]]},
+{id:"conc",e:"🔒",n:"Concurrence",c:"#e0405a",r:["Race condition : résultat qui dépend de l’ordre d’exécution des threads.","Section critique + mutex : un seul thread à la fois.","Sémaphore : P attend, V libère. Variable de condition : toujours dans un while."],
+q:[["compteur=5 et deux threads font compteur++ sans verrou. Résultats possibles ?",["Toujours 7","6 ou 7","Toujours 6","5 ou 7"],1,"Si les deux lisent 5 en même temps, une mise à jour est perdue : 6. Sinon : 7."],
+["Un sémaphore initialisé à 1 se comporte comme…",["Un spinlock seulement","Un mutex","Un thread","Une variable de condition"],1,"Valeur 1 : un seul thread passe à la fois."],
+["Pourquoi vérifier une variable de condition dans un while ?",["Par style","Pour revérifier la condition au réveil","Pour accélérer","Pour libérer le mutex"],1,"Un thread réveillé doit revérifier que la condition est vraie."],
+["Quand préférer un spinlock à un mutex ?",["Attente très courte","Attente longue","Jamais","Sur disque"],0,"Il tourne en boucle : pratique pour des sections très courtes, coûteux sinon."]]},
+{id:"dead",e:"💀",n:"Interblocage",c:"#8a3ffc",r:["4 conditions de Coffman : exclusion mutuelle, détention et attente, pas de préemption, attente circulaire.","Ordre global des verrous = supprime l’attente circulaire.","Banquier : Besoin = Max − Alloué ; état sûr = séquence sûre."],
+q:[["Laquelle n’est PAS une condition de Coffman ?",["Exclusion mutuelle","Attente circulaire","Préemption forcée","Détention et attente"],2,"La condition est l’absence de préemption : on ne peut pas retirer la ressource de force."],
+["Imposer un ordre global d’acquisition des verrous supprime…",["L’exclusion mutuelle","L’attente circulaire","La famine","Le thrashing"],1,"Sans cycle possible dans les attentes, l’interblocage disparaît."],
+["Dans l’algorithme du banquier, comment calcule-t-on le besoin ?",["Max + Alloué","Max − Alloué","Alloué − Disponible","Total − Max"],1,"Besoin = Max − Alloué, comparé au Disponible."],
+["Un état non sûr est-il forcément un interblocage ?",["Oui, toujours","Non, c’est un risque, pas une certitude","Seulement avec 2 processus","Seulement avec des threads"],1,"Non sûr = aucune séquence garantie, mais l’interblocage n’est pas obligé d’arriver."]]},
+{id:"disk",e:"🗂️",n:"Disque & fichiers",c:"#d9a300",r:["Accès disque = seek + rotation + transfert ; rotation moyenne = demi-tour.","RAID 0 : n ; RAID 1 : n/2 ; RAID 5 : n−1 ; RAID 6 : n−2.","L’inode décrit le fichier ; le nom est dans le répertoire. r=4, w=2, x=1."],
+q:[["Disque à 7200 tr/min : latence rotationnelle moyenne ?",["8,33 ms","4,17 ms","2 ms","16,7 ms"],1,"Un tour = 60/7200 = 8,33 ms ; moyenne = la moitié, 4,17 ms."],
+["RAID 5 avec 4 disques de 1 To : capacité utile ?",["4 To","3 To","2 To","1 To"],1,"Un disque équivalent sert à la parité : (4−1)×1 = 3 To."],
+["Où est stocké le nom d’un fichier ?",["Dans l’inode","Dans le répertoire","Dans le PCB","Dans le TLB"],1,"Le répertoire associe un nom à un numéro d’inode."],
+["chmod 754 donne quels droits ?",["rwxr-xr--","rw-r-xr-x","rwxr--r--","rwx-r-xr-x"],0,"7 = rwx, 5 = r-x, 4 = r--."]]}
+];
+var S={xp:0,stars:{}},run=null,app=document.getElementById("app");
+function load(){try{var v=localStorage.getItem("osquest");if(v){S=Object.assign(S,JSON.parse(v))}}catch(e){}}
+function save(){try{localStorage.setItem("osquest",JSON.stringify(S))}catch(e){}if(typeof push=="function")push()}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function hdr(){var l=Math.floor(S.xp/100)+1;document.getElementById("lv").textContent=(S.me?S.me.avatar+" "+S.me.name+" · ":"")+"Niv. "+l;
+document.getElementById("xb").style.width=(S.xp%100)+"%";document.getElementById("st").textContent="🔥 "+(run?run.combo:0)}
+function rain(em){for(var i=0;i<18;i++){var s=document.createElement("span");s.className="rain";s.textContent=em[i%em.length];
+s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);
+setTimeout(function(x){x.remove()},3500,s)}}
+function home(){run=null;hdr();var tot=0,h='<h1>Choisis ta mission 🚀</h1><p class="sub">Des rounds de 4 questions, environ 2 minutes chacun. Une victoire à la fois.</p><div class="grid">';
+T.forEach(function(t){var s=S.stars[t.id]||0;tot+=s;h+='<button class="tile" style="--c:'+t.c+'" onclick="recap(\''+t.id+'\')"><span class="e">'+t.e+'</span><b>'+t.n+'</b><span class="stars">'+"★".repeat(s)+"☆".repeat(3-s)+'</span></button>'});
+h+='</div><button class="btn" onclick="mixed()">🎲 Défi mixte (8 questions au hasard)</button><p class="sub" style="text-align:center;margin-top:14px">⭐ '+tot+' / '+T.length*3+' étoiles. Fais une pause quand tu veux : ta progression est gardée.</p>';app.innerHTML=h}
+function recap(id){var t=T.filter(function(x){return x.id==id})[0];hdr();
+app.innerHTML='<div class="card"><div class="big">'+t.e+'</div><h1 style="text-align:center">'+t.n+'</h1><p class="sub" style="text-align:center">Mini-cours de 30 secondes</p><ul class="recap">'+t.r.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><button class="btn" onclick="start(\''+id+'\')">C’est parti ! 🚀</button><button class="btn ghost" onclick="home()">← Retour</button></div>'}
+function start(id){var t=T.filter(function(x){return x.id==id})[0];run={id:id,t:t.n,qs:sh(t.q),i:0,ok:0,combo:0,gain:0};ask()}
+function mixed(){var all=[];T.forEach(function(t){t.q.forEach(function(q){all.push(q)})});run={id:"mix",t:"Défi mixte",qs:sh(all).slice(0,8),i:0,ok:0,combo:0,gain:0};ask()}
+function ask(){hdr();var q=run.qs[run.i],idx=sh([0,1,2,3]);run.cur={idx:idx,q:q,done:false};
+var h='<div class="crumb"><span>'+run.t+'</span><span>Question '+(run.i+1)+' / '+run.qs.length+'</span></div><div class="bar" style="margin-bottom:14px"><i style="width:'+(run.i/run.qs.length*100)+'%"></i></div><div class="card"><div class="q">'+q[0]+'</div>';
+idx.forEach(function(k,n){h+='<button class="opt" onclick="pick('+n+')">'+q[1][k]+'</button>'});
+app.innerHTML=h+'<div id="fb"></div></div>'}
+function pick(n){var c=run.cur;if(c.done)return;c.done=true;var good=c.idx[n]===c.q[2],bs=document.querySelectorAll(".opt");
+bs.forEach(function(b,i){b.disabled=true;if(c.idx[i]===c.q[2])b.classList.add("ok")});
+var msg;if(good){run.ok++;run.combo++;var g=10+(run.combo>=3?5:0);run.gain+=g;S.xp+=g;msg="✅ Bravo ! +"+g+" XP"+(run.combo>=3?" (combo 🔥 "+run.combo+")":"")}
+else{bs[n].classList.add("bad");run.combo=0;msg="❌ Pas tout à fait. Ce n’est pas grave, c’est comme ça qu’on retient."}
+save();hdr();var last=run.i+1>=run.qs.length;
+document.getElementById("fb").innerHTML='<div class="exp"><b>'+msg+'</b><br>'+c.q[3]+'</div><button class="btn" onclick="'+(last?"finish()":"next()")+'">'+(last?"Voir mon résultat 🏁":"Suivant →")+'</button>'}
+function next(){run.i++;ask()}
+function finish(){var r=run,n=r.qs.length,p=r.ok/n,s=p>=1?3:p>=.75?2:p>=.5?1:0;
+if(r.id!="mix"&&s>(S.stars[r.id]||0)){S.stars[r.id]=s}save();hdr();
+if(s>=2)rain(["🎉","⭐","✨","🚀"]);
+var m=s==3?"Parfait ! Tu maîtrises ce chapitre.":s==2?"Très bien ! Encore un petit effort pour les 3 étoiles.":s==1?"Pas mal. Relis le mini-cours et retente.":"Courage : relis le mini-cours puis réessaie, tu vas y arriver.";
+app.innerHTML='<div class="card"><div class="big">'+(s==3?"🏆":s==2?"🎉":"💪")+'</div><h1 style="text-align:center">'+r.ok+' / '+n+'</h1><div class="stars" style="text-align:center;font-size:30px">'+"★".repeat(s)+"☆".repeat(3-s)+'</div><p style="text-align:center">'+m+'<br><b>+'+r.gain+' XP</b></p><p class="sub" style="text-align:center">☕ Mini-pause conseillée : bois de l’eau, étire-toi 1 minute.</p>'+
+'<button class="btn" onclick="'+(r.id=="mix"?"mixed()":"start(\''+r.id+'\')")+'">Rejouer 🔁</button><button class="btn ghost" onclick="home()">Choisir un autre chapitre</button></div>'}
+document.getElementById("th").onclick=function(){var d=document.documentElement,cur=d.getAttribute("data-theme");
+var dark=cur?cur=="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;d.setAttribute("data-theme",dark?"light":"dark")};
+var db=null,user=null,sample=null,uid=null,players=[],chat=[],view="play",tutor=[],pt,AV=["🦊","🐼","🐸","🦄","🐙","🦉","🐯","🐧","🦖","🐳","🤖","👾"],chosenAv=AV[0];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nav(){var v=[["play","🎮 Jouer"],["board","🏆 Classement"],["chat","💬 Chat"],["ai","🤖 Prof OS"]];
+document.getElementById("nav").innerHTML=S.me?v.map(function(x){return'<button class="nb'+(view==x[0]?" on":"")+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'}).join(""):""}
+function go(v){view=v;nav();if(v=="play")home();else if(v=="board")board();else if(v=="chat")chatv();else tut()}
+var _home=home;home=function(){view="play";nav();_home()};
+function login(){var h='<div class="card"><h1>Bienvenue 👋</h1><p class="sub">Pas d’email : juste un pseudo et un avatar.</p><input id="nm" class="inp" maxlength="16" placeholder="Ton pseudo" value="'+esc(S.me?S.me.name:"")+'"><p class="sub">Choisis ton avatar :</p><div class="avs">';
+AV.forEach(function(a,i){h+='<button class="av'+(i==0?" on":"")+'" onclick="selAv(this)">'+a+'</button>'});
+app.innerHTML=h+'</div><button class="btn" onclick="enter()">Entrer dans le jeu 🚀</button></div>'}
+function selAv(b){chosenAv=b.textContent;document.querySelectorAll(".av").forEach(function(x){x.classList.toggle("on",x===b)})}
+function enter(){var n=document.getElementById("nm").value.trim();if(!n){document.getElementById("nm").focus();return}S.me={name:n.slice(0,16),avatar:chosenAv};save();home()}
+function push(){clearTimeout(pt);pt=setTimeout(function(){if(!db||!uid||!S.me)return;var st=0;for(var k in S.stars)st+=S.stars[k];
+try{db.collection("players").doc(uid).set({name:S.me.name,avatar:S.me.avatar,xp:S.xp,stars:st,t:Date.now()}).catch(function(){})}catch(e){}},1200)}
+function board(){var L=db?players:(S.me?[{id:uid,name:S.me.name,avatar:S.me.avatar,xp:S.xp}]:[]);
+var h='<h1>🏆 Classement</h1><p class="sub">'+(db?"Mis à jour en direct pour tous les joueurs.":"Mode solo : le classement partagé n’est pas disponible ici.")+'</p><div class="card">';
+if(!L.length)h+='<p>Personne pour l’instant. Sois le premier ! Réponds à une question pour apparaître ici.</p>';
+L.forEach(function(p,i){h+='<div class="row'+(p.id===uid?" me":"")+'"><b>'+(["🥇","🥈","🥉"][i]||(i+1)+".")+'</b><span class="ava">'+esc(p.avatar)+'</span><span class="gr">'+esc(p.name)+'</span><span><b>'+(p.xp|0)+'</b> XP · '+(p.stars|0)+'★</span></div>'});
+app.innerHTML=h+'</div>'}
+function chatv(keep){var c0=document.getElementById("ci"),v=keep&&c0?c0.value:"";
+var h='<h1>💬 Chat</h1><div class="card"><div id="msgs" class="msgs">';
+if(!db)h+='<p class="sub">Le chat s’active quand la page est partagée avec les autres joueurs.</p>';
+if(db&&!chat.length)h+='<p class="sub">Aucun message. Lance la conversation !</p>';
+chat.forEach(function(m){h+='<div class="msg'+(m.uid===uid?" me":"")+'"><span class="ava">'+esc(m.avatar)+'</span><div><b>'+esc(m.name)+'</b><br>'+esc(m.text)+'</div></div>'});
+h+='</div>'+(db?'<div class="send"><input id="ci" class="inp" maxlength="300" placeholder="Écris un message…" onkeydown="if(event.key===\'Enter\')sendMsg()"><button class="btn" style="width:auto;margin:0" onclick="sendMsg()">Envoyer</button></div>':"")+'</div>';
+app.innerHTML=h;if(v){var c=document.getElementById("ci");c.value=v;c.focus()}var m=document.getElementById("msgs");m.scrollTop=m.scrollHeight}
+function sendMsg(){var i=document.getElementById("ci"),t=i.value.trim();if(!t||!db||!uid)return;i.value="";
+try{db.collection("chat").doc(Date.now()+"-"+Math.random().toString(36).slice(2,7)).set({uid:uid,name:S.me.name,avatar:S.me.avatar,text:t.slice(0,300),t:Date.now()}).catch(function(){})}catch(e){}}
+function tut(){var h='<h1>🤖 Prof OS</h1><p class="sub">Tu ne comprends pas quelque chose ? Pose ta question, il t’explique simplement avec un exemple.</p><div class="card"><div id="tm" class="msgs">';
+if(!sample)h+='<p class="sub">Le tuteur IA n’est pas disponible dans ce mode.</p>';
+if(sample&&!tutor.length)h+='<p class="sub">Exemples : « C’est quoi un défaut de page ? », « Explique le banquier avec un exemple ».</p>';
+tutor.forEach(function(m,i){h+='<div class="msg'+(m.r=="user"?" me":"")+'"><span class="ava">'+(m.r=="user"?esc(S.me.avatar):"🤖")+'</span><div'+(i==tutor.length-1?' id="tl"':'')+' style="white-space:pre-wrap">'+esc(m.c)+'</div></div>'});
+app.innerHTML=h+'</div>'+(sample?'<div class="send"><input id="ti" class="inp" maxlength="300" placeholder="Ta question sur le cours…" onkeydown="if(event.key===\'Enter\')askAI()"><button class="btn" style="width:auto;margin:0" onclick="askAI()">Demander</button></div>':"")+'</div>';
+var m=document.getElementById("tm");m.scrollTop=m.scrollHeight}
+function askAI(){var i=document.getElementById("ti"),q=i.value.trim();if(!q||!sample)return;
+var hist=tutor.slice(-6).map(function(m){return(m.r=="user"?"Étudiant : ":"Prof : ")+m.c}).join("\n");
+tutor.push({r:"user",c:q});tutor.push({r:"ai",c:"…"});tut();
+var P="Tu es Prof OS, tuteur de systèmes d’exploitation pour un étudiant de 1re année en cycle ingénieur (génie informatique) qui a du mal à se concentrer. Réponds en français, très simplement, en 6 phrases maximum, avec une analogie de la vie courante ou un petit exemple chiffré. Pas de markdown. Thèmes : processus, threads, ordonnancement, mémoire, pagination, mémoire virtuelle, concurrence, interblocage, disque, fichiers. Si la question est hors sujet, ramène poliment au cours.\n\nConversation précédente :\n"+hist+"\n\nNouvelle question de l’étudiant : "+q;
+sample(P,{cache:false,onText:function(x){var l=document.getElementById("tl");tutor[tutor.length-1].c=x.text;if(l&&view=="ai")l.textContent=x.text}}).then(function(r){tutor[tutor.length-1].c=r.text;if(view=="ai")tut()}).catch(function(){tutor[tutor.length-1].c="Oups, je n’ai pas pu répondre. Réessaie dans un instant.";if(view=="ai")tut()})}
+async function conn(){try{if(typeof claude=="undefined")return;db=await claude.use("db");user=await claude.use("user");uid=user?await user.id():null;sample=await claude.use("sample")}catch(e){}
+if(db&&uid){try{db.collection("players").orderBy("xp","desc").limit(50).onSnapshot(function(s){players=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});if(view=="board")board()},function(){});
+db.collection("chat").orderBy("t","desc").limit(60).onSnapshot(function(s){chat=s.docs.map(function(d){return d.data()}).reverse();if(view=="chat")chatv(true)},function(){})}catch(e){}push()}else{db=null}}
+load();hdr();if(!S.me)login();else home();conn();
+</script>
+</body>
+</html>
